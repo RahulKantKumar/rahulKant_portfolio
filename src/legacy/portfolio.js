@@ -181,7 +181,15 @@ addEventListener('keydown',ev=>{
 });
 $('#cue').onclick=()=>go('in');
 const nav=folio.querySelector('.nav');
-addEventListener('scroll',()=>{if(scrollY>0)lastNonTop=performance.now();nav.classList.toggle('stuck',scrollY>40)},{passive:true});
+let previousScrollY=scrollY,previousScrollAt=performance.now(),scrollDirection=1,scrollSpeed=0,scrollFrame=0;
+addEventListener('scroll',()=>{
+ const now=performance.now(),y=scrollY,elapsed=Math.max(16,now-previousScrollAt),delta=y-previousScrollY;
+ if(Math.abs(delta)>1){scrollDirection=Math.sign(delta);scrollSpeed=Math.min(1,Math.abs(delta)/elapsed/1.5)}
+ previousScrollY=y;previousScrollAt=now;
+ if(y>0)lastNonTop=now;
+ nav.classList.toggle('stuck',y>40);
+ if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;root.style.setProperty('--scroll-speed',scrollSpeed.toFixed(2))});
+},{passive:true});
 function setMode(){const n=MQ.matches?SC.m:SC.d;if(n===C)return;C.el.style.transform='';C=n;w=C.el;scr=C.scr}
 addEventListener('resize',()=>{layoutM();setMode();buildMini();upd()});upd();
 /* phone scene: the miniature fans out its layers by itself (like hovering the laptop), tap the phone to toggle */
@@ -189,7 +197,13 @@ if(MQ.matches&&!reduce)setTimeout(()=>wM.classList.add('peek'),1500);
 $('#scrM').addEventListener('click',()=>wM.classList.toggle('peek'));
 
 /* ---------- reveals and active nav ---------- */
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){
+ const node=x.target;
+ node.style.setProperty('--reveal-duration',`${Math.round(620-scrollSpeed*130)}ms`);
+ node.style.setProperty('--reveal-y',`${scrollDirection>0?18:-14}px`);
+ node.style.setProperty('--reveal-x',`${scrollDirection>0?-5:5}px`);
+ node.classList.add('in');io.unobserve(node);
+}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.rv').forEach(n=>io.observe(n));
 const links=$$('.nav div a'),so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
 $$('section.s,section.about-contact').forEach(n=>so.observe(n));
