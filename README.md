@@ -1,63 +1,65 @@
-# Rahul Kant — React + Vite Portfolio
+# Rahul Kant Kumar
 
-This project packages the final portfolio revision as a React application powered by Vite.
+> I build applications that keep working, even offline.
 
-## Included
+A mobile-first portfolio where the interface is part of the story.
 
-- Original desktop portfolio scene and scroll-to-portfolio transition
-- Mobile-responsive hero with separate swipeable illustrations
-- Original profile image and portfolio visuals embedded in the source
-- Work accordion and project preview interactions
-- Personal retail application screenshot carousel
-- Responsive project layouts and shared skill badges
-- Scroll reveal and reduced-motion handling
-- Resume download asset
+```text
+REACT NATIVE  ·  REACT  ·  TYPESCRIPT  ·  NODE.JS
+```
 
-## Run locally
+## Inside
 
-Requires Node.js 18 or newer.
+```text
+01  ENTER        An interactive desk-to-portfolio scene
+02  WORK         Selected production work
+03  ARCHITECTURE What sits under the screen
+04  PROJECTS     A retail app built beyond client work
+05  SKILLS       Tools I ship with
+06  CONTACT      Say hello
+```
+
+## Built With
+
+`React 18` · `Vite 6` · `SCSS` · `JavaScript`
+
+## Run It
 
 ```bash
 npm install
 npm run dev
 ```
 
-Create a production build:
+## Ship It
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Deploy to Vercel
+## A Little About the Build
 
-1. Push this project folder to a GitHub repository.
-2. Import the repository into Vercel.
-3. Vercel should detect Vite automatically. The included `vercel.json` sets:
-   - Build command: `npm run build`
-   - Output directory: `dist`
-4. Deploy.
-
-## Project structure
+The portfolio starts as a pinned, illustrated scene and unfolds into the main experience. Its original interaction scripts power the scroll transition, work accordions, project previews, reveal animations, and retail screenshot carousel.
 
 ```text
-.
-├── public/
-│   └── Rahul Kant_React Native.pdf
-├── src/
-│   ├── legacy/
-│   │   ├── portfolio.js
-│   │   └── retail-carousel.js
-│   ├── App.jsx
-│   ├── main.jsx
-│   ├── portfolio-content.html
-│   └── styles.css
-├── index.html
-├── package.json
-├── vite.config.js
-└── vercel.json
+src/
+├── pages/       The portfolio sections
+├── components/  Reusable UI pieces
+├── legacy/      Original interaction scripts
+└── styles/      SCSS, layout, and motion
 ```
 
-## Implementation note
+## Deploy
 
-React owns the application mount and Vite handles development/build/deployment. The existing portfolio has a tightly coupled scroll-driven scene, responsive DOM-generated illustration cards, and project interactions. Those behaviors are initialized after React mounts the original content, preserving the tested interaction behavior while moving the site into a standard React/Vite project structure.
+Configured for **Vercel**.
+
+```text
+Build:  npm run build
+Output: dist
+```
+
+---
+
+**Rahul Kant Kumar** · Software Engineer · Hyderabad
+
+[Email](mailto:rahulkantkumar@gmail.com) · [Resume](./public/Rahul%20Kant_React%20Native.pdf)
