@@ -1,7 +1,7 @@
 /* ===== v11: phone landing scene + mobile/readability refinements ===== */
 @supports(height:100svh){.intro,.pin{height:100svh}}
 section,.about-contact{scroll-margin-top:70px}
-#wrapM{display:none;position:absolute;left:50%;top:50%;width:420px;height:800px;margin:-400px 0 0 -210px;--mx:0;--my:0;--n:1;will-change:transform}
+#wrapM{display:none;position:absolute;left:50%;top:50%;width:420px;height:800px;margin:-400px 0 0 -210px;--mx:0;--my:0;--n:1}
 #wrapM .ghost{top:330px;font-size:170px}
 #wrapM .hi p{font-size:13px;margin:8px auto 0;max-width:300px}
 #wrapM .hi h1{font-size:56px}

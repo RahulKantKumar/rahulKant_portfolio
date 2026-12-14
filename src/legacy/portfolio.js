@@ -78,6 +78,7 @@ const LAYERS=[['Screens','The interface people use: clear screens, reusable comp
 ['State','The app’s source of truth. It keeps track of what the user is doing, what has been saved and what still needs attention.',2],
 ['API and sync','The bridge between the app and connected services. Changes can wait in a queue, retry safely and resolve when the connection returns.',1],
 ['Storage','Information kept on the device: records, queued work and cached assets remain available when the network is unreliable.',0]];
+const layerColors=['#7b61ff','#16815c','#d99d36','#252530'];
 const VISUALS=[
 `<div class="preview-duo"><div class="preview-phone"><div class="phone-notch"></div><div class="phone-title">Field workspace</div><div class="phone-card"><small>SYNC STATUS</small><b>Up to date</b></div><div class="phone-row"></div><div class="phone-row" style="width:82%"></div><div class="phone-row" style="width:65%"></div></div><div class="preview-code">queue status<br><span>● synced</span><br>local first<br><span>● enabled</span><br>conflicts<br><span>● resolved</span></div></div>`,
 `<div class="preview-phone"><div class="phone-notch"></div><div class="phone-title">App update</div><div class="phone-card"><small>FRAMEWORK</small><b>0.80</b></div><div class="phone-card"><small>ANDROID API</small><b>35</b></div><div class="phone-row"></div><div class="phone-row" style="width:76%"></div></div>`,
@@ -88,7 +89,7 @@ const VISUALS=[
 const TONES=['linear-gradient(135deg,#6853df,#2c9f94)','linear-gradient(135deg,#d99d36,#e75b9b)','linear-gradient(135deg,#2a62f5,#54b9b0)','linear-gradient(135deg,#ed7658,#d6a33c)','linear-gradient(135deg,#789d36,#24242c)'];
 $('#cases').innerHTML=WORK.map((x,i)=>`<article class="case rv" style="--i:${i%3}"><button class="row" aria-expanded="false" data-i="${i}"><span class="d">${x.d}</span><h3>${x.t}</h3><span class="m">${x.r}<br>${x.p}${x.m?(Array.isArray(x.m)?'<span class="highlights">'+x.m.map(tag=>'<b class="hl">'+tag+'</b>').join('')+'</span>':'<b class="hl">'+x.m+'</b>'):''}</span><i class="pm" aria-hidden="true">+</i></button><div class="body"><div><div class="bi"><div class="case-visual" aria-hidden="true" style="--tone:${TONES[i]};--accent:${i===4?'#8aa84b':'#7b61ff'}"><span class="preview-label">Illustrative interface / ${String(i+1).padStart(2,'0')}</span>${VISUALS[i]}<span class="preview-caption">Conceptual UI · no client data</span></div><div><p class="sum">${x.s}</p><ul>${x.b.map(l=>`<li>${l}</li>`).join('')}</ul><div class="chips">${x.k.map(k=>`<span>${k}</span>`).join('')}</div></div></div></div></div></article>`).join('');
 $('#skl').innerHTML=SKILLS.map((s,i)=>`<div class="sk rv" style="--i:${i%3}"><b>${s[0]}</b><div class="chips">${s[1].split(', ').map(k=>`<span>${k}</span>`).join('')}</div></div>`).join('');
-$('#lays').innerHTML=LAYERS.map((l,i)=>`<button class="lay" data-i="${i}" aria-pressed="false"><b><i class="lay-dot lay-${i}"></i>${l[0]}</b><span>${l[1]}</span></button>`).join('');
+$('#lays').innerHTML=LAYERS.map((l,i)=>`<button class="lay" data-i="${i}" style="--layer-color:${layerColors[i]}" aria-pressed="false"><b><i class="lay-dot lay-${i}"></i>${l[0]}</b><span>${l[1]}</span></button>`).join('');
 
 /* ---------- photo slots ---------- */
 let photo=PHOTO,photoBad=false;{const t=new Image();t.onerror=()=>{photoBad=true;$$('.me').forEach(m=>{m.style.backgroundImage='';m.classList.remove('has')})};t.src=PHOTO}
@@ -98,8 +99,21 @@ applyPhoto();
 /* ---------- layer explainer (reuses the hero stack) ---------- */
 const hb=$('#hb');hb.append(folio.querySelector('.mk').cloneNode(true));
 const plates=[...hb.querySelectorAll('.pl')],tabs=$$('.lay');
-function pickLayer(i){tabs.forEach((t,j)=>{t.classList.toggle('on',i===j);t.setAttribute('aria-pressed',i===j)});plates.forEach((p,j)=>{const on=j===LAYERS[i][2];p.classList.toggle('on',on);p.classList.toggle('dim',!on)})}
+function pickLayer(i){
+ tabs.forEach((t,j)=>{t.classList.toggle('on',i===j);t.setAttribute('aria-pressed',i===j)});
+ plates.forEach((p,j)=>{
+  const layerIndex=LAYERS.findIndex(layer=>layer[2]===j),on=layerIndex===i;
+  p.style.setProperty('--layer-color',layerColors[layerIndex]);
+  p.classList.toggle('on',on);p.classList.toggle('dim',!on);p.setAttribute('aria-pressed',String(on));
+ });
+}
 tabs.forEach((t,i)=>{t.onclick=()=>pickLayer(i);t.onmouseenter=()=>pickLayer(i)});pickLayer(0);
+plates.forEach((p,j)=>{
+ const layerIndex=LAYERS.findIndex(layer=>layer[2]===j);
+ p.setAttribute('role','button');p.setAttribute('tabindex','0');p.setAttribute('aria-label',`Select ${LAYERS[layerIndex][0]} layer`);
+ p.addEventListener('click',()=>pickLayer(layerIndex));
+ p.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pickLayer(layerIndex)}});
+});
 
 /* ---------- mobile hero: swipeable layer cards (same content as the 3D stack) ---------- */
 {const ml=$('#mlayers'),tr=ml.querySelector('.mtrack'),dt=ml.querySelector('.mdots');
@@ -134,25 +148,30 @@ mkw.addEventListener('click',e=>{if(e.pointerType!=='mouse')mkw.classList.toggle
 
 /* ---------- camera: one gesture zooms into the laptop screen ---------- */
 let e=0,auto=false,mxr=0,myr=0;
+const cue=$('#cue'),cueLabel='Scroll to enter · press Enter';
 function upd(){
  const fit=Math.min(innerWidth/C.W,innerHeight/C.H),s=fit*Math.pow((1/M)/fit,e);
  w.style.transform=`translateY(${-C.oy*s*e}px) scale(${s})`;
  w.style.setProperty('--mx',(mxr*(1-e)).toFixed(3));w.style.setProperty('--my',(myr*(1-e)).toFixed(3));
  w.style.setProperty('--n',Math.max(0,1-e*1.6).toFixed(2));
  w.classList.toggle('zm',e>.05);
- C.hi.style.opacity=Math.max(0,1-e*3);$('#cue').style.opacity=Math.max(0,1-e*6);
+ C.hi.style.opacity=Math.max(0,1-e*3);
+ cue.style.setProperty('--zoom-progress',e.toFixed(3));
+ cue.style.opacity=Math.max(0,1-Math.max(0,e-.72)*3.6);
+ const nextCueLabel=e>.015?'Entering your portfolio…':cueLabel;
+ if(cue.textContent!==nextCueLabel)cue.textContent=nextCueLabel;
  const f=Math.min(1,Math.max(0,(e-.92)/.08));folio.style.opacity=f;
  folio.classList.toggle('show',f>.7);folio.classList.toggle('live',f>.9);
  if(f>.9&&!auto){auto=true;setTimeout(()=>auto&&mkw.classList.add('open'),1100)}
  if(f<.2&&auto){auto=false;mkw.classList.remove('open')}
 }
 history.scrollRestoration='manual';scrollTo(0,0);
-let st='intro',lastNonTop=0;
+let st='intro';
 const root=document.documentElement,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 root.style.overflow='hidden';
 function go(to){
  if(st==='moving'||(to==='in'&&st==='inside')||(to==='out'&&st==='intro'))return;
- const from=to==='in'?0:1,dest=to==='in'?1:0,t0=performance.now(),D=reduce?1:1700;
+ const from=to==='in'?0:1,dest=to==='in'?1:0,t0=performance.now(),D=reduce?1:800;
  st='moving';root.style.overflow='hidden';
  (function step(now){
   const k=Math.min(1,(now-t0)/D);e=from+(dest-from)*ease(k);upd();
@@ -163,7 +182,7 @@ function go(to){
 addEventListener('wheel',ev=>{
  if(st==='intro'){ev.preventDefault();if(ev.deltaY>8)go('in')}
  else if(st==='moving')ev.preventDefault();
- else if(ev.deltaY<-20&&scrollY<=0&&lastNonTop>0&&performance.now()-lastNonTop>500){ev.preventDefault();go('out')}
+ else if(ev.deltaY<-20&&scrollY<=1){ev.preventDefault();go('out')}
 },{passive:false});
 let ty0=0;
 addEventListener('touchstart',ev=>{ty0=ev.touches[0].clientY},{passive:true});
@@ -171,13 +190,13 @@ addEventListener('touchmove',ev=>{
  const dy=ty0-ev.touches[0].clientY;
  if(st==='intro'){ev.preventDefault();if(dy>30)go('in')}
  else if(st==='moving')ev.preventDefault();
- else if(dy<-60&&scrollY<=0&&lastNonTop>0&&performance.now()-lastNonTop>500)go('out');
+ else if(dy<-60&&scrollY<=1)go('out');
 },{passive:false});
 addEventListener('keydown',ev=>{
  const target=ev.target;const typing=target&&(target.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(target.tagName));
  if(typing)return;
  if(st==='intro'&&['ArrowDown','PageDown',' ','Enter'].includes(ev.key)){ev.preventDefault();go('in')}
- else if(st==='inside'&&['ArrowUp','PageUp'].includes(ev.key)&&scrollY<=0&&lastNonTop>0)go('out');
+ else if(st==='inside'&&['ArrowUp','PageUp'].includes(ev.key)&&scrollY<=1)go('out');
 });
 $('#cue').onclick=()=>go('in');
 const nav=folio.querySelector('.nav');
@@ -186,7 +205,6 @@ addEventListener('scroll',()=>{
  const now=performance.now(),y=scrollY,elapsed=Math.max(16,now-previousScrollAt),delta=y-previousScrollY;
  if(Math.abs(delta)>1){scrollDirection=Math.sign(delta);scrollSpeed=Math.min(1,Math.abs(delta)/elapsed/1.5)}
  previousScrollY=y;previousScrollAt=now;
- if(y>0)lastNonTop=now;
  nav.classList.toggle('stuck',y>40);
  if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;root.style.setProperty('--scroll-speed',scrollSpeed.toFixed(2))});
 },{passive:true});

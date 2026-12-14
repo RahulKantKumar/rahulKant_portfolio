@@ -36,7 +36,7 @@ export default function IntroScene() {
       <div className="pp" style={{left:"25px",width:"80px",height:"64px",background:"linear-gradient(90deg,#fff,#e4e1f5)",boxShadow:"inset -8px -6px 12px #0002"}}><div style={{position:"absolute",left:"0",right:"0",top:"14px",height:"10px",background:"#ff7a9c"}}></div></div></div>
       <TodoNote mobile />
       </div>
-      <button aria-label="Enter the portfolio" className="cue" id="cue">Scroll or press Enter to step inside ↓</button>
+      <button aria-label="Enter the portfolio" aria-live="polite" aria-atomic="true" className="cue" id="cue">Scroll to enter · press Enter</button>
       <div className="fl folio" id="folio">
       <div className="nav"><a aria-label="Back to top" href="#">Rahul Kant Kumar</a><div><a href="#work">Work</a><a href="#personal">Projects</a><a href="#skills">Skills</a><a href="#about-contact">Contact</a></div></div>
       <div>

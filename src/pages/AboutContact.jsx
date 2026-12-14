@@ -22,7 +22,7 @@ export default function AboutContact() {
       <div className="ac-contact rv">
       <span className="ac-kicker">HAVE A PROJECT OR AN OPPORTUNITY?</span>
       <a className="ac-email" href="mailto:rahulkantkumar@gmail.com">rahulkantkumar@gmail.com ↗</a>
-      <div className="ac-links"><a aria-label="LinkedIn profile" href="#">LinkedIn ↗</a><a aria-label="GitHub profile" href="#">GitHub ↗</a><a download="" href="Rahul%20Kant_React%20Native.pdf">Resume PDF ↓</a></div>
+      <div className="ac-links"><a aria-label="LinkedIn profile" href="https://www.linkedin.com/in/rahul-kant-kumar/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a aria-label="GitHub profile" href="https://github.com/RahulKantKumar" target="_blank" rel="noreferrer">GitHub ↗</a><a download="" href="Rahul%20Kant_React%20Native.pdf">Resume PDF ↓</a></div>
       </div>
       </div>
       </div>
