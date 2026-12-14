@@ -1,0 +1,36 @@
+﻿.personal-art.retail-showcase {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.retail-showcase::before,
+.retail-showcase::after {
+  display: none !important;
+  content: none !important;
+}
+
+.retail-showcase .retail-stage {
+  width: 100% !important;
+  max-width: none !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.retail-showcase .retail-slide img {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  object-fit: contain;
+}
+
+@media (max-width: 800px) {
+  .retail-showcase .retail-stage,
+  .retail-showcase .retail-slide img {
+    border-radius: 12px !important;
+  }
+}

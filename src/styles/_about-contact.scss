@@ -1,0 +1,27 @@
+/* ===== integrated about + contact ===== */
+.about-contact{background:var(--ink);color:var(--paper);padding:clamp(56px,6vw,72px) 5vw clamp(72px,10vh,120px);border-radius:38px 38px 0 0}
+.ac-inner{max-width:1440px;margin:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(48px,5vw,72px);align-items:center}
+.ac-photo-wrap{position:relative}
+.ac-photo{width:100%;aspect-ratio:4/5;border-radius:28px;background-size:cover;background-position:center 24%;box-shadow:0 30px 65px #0005;cursor:default}
+.ac-photo-note{display:block;margin-top:14px;font:10px var(--mono);letter-spacing:.08em;opacity:.58}
+.ac-kicker{font:10px var(--mono);letter-spacing:.1em;color:var(--lime);opacity:.9}
+.ac-copy h2{font:800 clamp(42px,6vw,82px)/.94 var(--sans);letter-spacing:-.055em;margin:0 0 20px}
+.ac-lead{max-width:62ch;font-size:17px;line-height:1.65;color:#e6e9f2bb}
+.ac-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:35px 0 25px}
+.ac-facts div{border-top:1px solid #ffffff45;padding-top:12px}
+.ac-facts strong{display:block;font:800 clamp(28px,3vw,42px)/1 var(--sans);color:var(--lime);margin-bottom:7px}
+.ac-facts span{font:11px/1.5 var(--mono);opacity:.7}
+.ac-education{font:11px/1.8 var(--mono);opacity:.62}
+.ac-contact{border-top:1px solid #ffffff45;margin-top:35px;padding-top:24px}
+.ac-email{display:block;font:800 clamp(21px,2.5vw,32px) var(--sans);margin:12px 0 18px;color:var(--paper);overflow-wrap:anywhere}
+.ac-links{display:flex;flex-wrap:wrap;gap:22px}.ac-links a{font:12px var(--mono);border-bottom:1px solid var(--lime);padding-bottom:4px}
+@media(max-width:800px){
+ .personal-heading,.personal-feature,.ac-inner{grid-template-columns:1fr}
+ .personal-heading p{margin-top:14px}.personal-art{min-height:240px}
+ .ac-photo{max-height:480px;object-position:center 20%}
+ .ac-facts{grid-template-columns:repeat(3,1fr);gap:10px}
+ .ac-facts span{font-size:9px}
+}
+@media(max-width:460px){.ac-facts{grid-template-columns:1fr}.ac-facts div{display:flex;align-items:baseline;gap:12px}.ac-facts strong{min-width:90px}}
+
+

@@ -1,0 +1,32 @@
+/* ===== personal projects ===== */
+.personal-heading{display:grid;grid-template-columns:1fr .7fr;gap:4vw;align-items:end}
+.personal-heading .h2{margin-bottom:0}.personal-heading p{max-width:42ch;line-height:1.6;opacity:.72}
+.personal-feature{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:8vh;padding-top:34px;border-top:2px solid var(--ink)}
+.personal-art{position:relative;min-height:330px;aspect-ratio:1.2/1;border-radius:24px;background:linear-gradient(135deg,#b9d87d,#526b35 58%,#25242b);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.personal-art:before,.personal-art:after{content:"";position:absolute;border:1px solid #ffffff44;border-radius:50%;width:80%;aspect-ratio:1}
+.personal-art:after{width:110%;transform:translate(24%,18%)}
+.personal-monitor{width:84%;position:relative;z-index:1;background:#17171d;border:7px solid #17171d;border-radius:12px;overflow:hidden;box-shadow:0 22px 38px #1115}
+.personal-monitor-bar{height:19px;background:#292930;display:flex;align-items:center;gap:5px;padding:0 9px;color:#ddd;font:7px var(--mono)}
+.personal-monitor-bar i{width:5px;height:5px;border-radius:50%;background:#ff8b76}.personal-monitor-bar i:nth-child(2){background:#ffd166}.personal-monitor-bar i:nth-child(3){background:#c5ff3d}
+.personal-monitor-bar span{margin-left:auto;opacity:.6}
+.personal-monitor-ui{display:grid;grid-template-columns:58px 1fr;min-height:190px;background:#f2f3f6;color:#20202a}
+.personal-sidebar{background:#25252c;padding:12px 8px;display:grid;align-content:start;gap:13px;color:#c5ff3d;font:800 12px var(--sans)}
+.personal-sidebar i{height:5px;border-radius:4px;background:#ffffff55}
+.personal-main{padding:13px}
+.personal-main-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.personal-main-head small{display:block;font:6px var(--mono);opacity:.5}.personal-main-head b{font:800 13px var(--sans)}
+.personal-main-head span{font:7px var(--sans);background:#17171d;color:#c5ff3d;border-radius:20px;padding:7px 9px}
+.personal-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.personal-metrics div{background:#fff;border-radius:6px;padding:9px 7px}
+.personal-metrics small{display:block;font:5px var(--mono);opacity:.55}.personal-metrics b{font:800 12px var(--sans);display:block;margin-top:5px}
+.personal-table{background:#fff;border-radius:6px;margin-top:8px;padding:8px;display:grid;gap:7px}
+.personal-table b{font:700 8px var(--sans)}.personal-table i{height:5px;background:#e2e5ed;border-radius:4px}
+.personal-stand{position:absolute;bottom:27px;width:70px;height:18px;background:linear-gradient(#d6d7dc,#9da0a9);clip-path:polygon(35% 0,65% 0,80% 100%,20% 100%);z-index:1}
+.personal-base{position:absolute;bottom:20px;width:145px;height:8px;background:#aeb1bb;border-radius:0 0 10px 10px;z-index:1}
+.personal-art-caption{position:absolute;right:16px;bottom:13px;z-index:2;color:#fff;font:8px var(--mono);opacity:.85}
+.personal-meta{font:10px var(--mono);opacity:.6;letter-spacing:.04em}
+.personal-description h3{font:800 clamp(36px,4vw,58px)/.95 var(--sans);letter-spacing:-.05em;margin:18px 0}
+.personal-summary{font:700 18px/1.4 var(--sans);margin-bottom:18px}
+.personal-description ul{padding-left:19px;line-height:1.55;margin:0 0 20px}
+.personal-description li{margin:0 0 9px}
+.personal-description .chips{margin-top:20px}

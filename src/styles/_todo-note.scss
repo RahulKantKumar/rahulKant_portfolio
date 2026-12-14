@@ -1,0 +1,93 @@
+﻿.note {
+  position: absolute;
+  display: block;
+  width: 218px;
+  height: auto;
+  padding: 19px 17px 16px;
+  overflow: visible;
+  rotate: 6deg;
+  white-space: normal;
+  background: #fff19a;
+  color: #30313a;
+  box-shadow: 0 15px 28px #13172235, 0 2px 4px #13172218;
+  font: 12px/1.35 var(--mono);
+  letter-spacing: .01em;
+}
+
+.note::before {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 68px;
+  height: 18px;
+  content: "";
+  transform: translateX(-50%) rotate(-3deg);
+  background: #ffffff78;
+  box-shadow: 0 1px 2px #30313a12;
+}
+
+.note-title {
+  display: block;
+  margin-bottom: 7px;
+  font: 700 13px/1.2 var(--mono);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.note ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  font: 500 12px/1.3 var(--mono);
+}
+
+.note li::before {
+  display: grid;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  place-items: center;
+  margin-top: 1px;
+  border: 1.5px solid #41434a;
+  border-radius: 3px;
+  content: "";
+  color: #202126;
+  background: #ffffff2b;
+  box-shadow: 1px 1px 0 #20212620;
+}
+
+.note li.is-complete::before {
+  border-color: #26352b;
+  content: "✓";
+  background: #c5ff3d;
+  font: 800 11px/1 var(--sans);
+}
+
+.note-mobile {
+  left: 236px;
+  top: auto;
+  bottom: 24px;
+  width: 172px;
+  rotate: -5deg;
+  transform: scale(.85);
+}
+
+@media (max-width: 800px) {
+  .note-mobile {
+    width: 172px;
+    padding: 18px 15px 15px;
+    font-size: 11px;
+  }
+
+  .note-mobile .note-title {font-size: 12px}
+  .note-mobile li {font-size: 11px}
+}

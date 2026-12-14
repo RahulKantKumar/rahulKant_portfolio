@@ -1,0 +1,5 @@
+/* ===== navigation: one clear resume action ===== */
+.nav-resume{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border-radius:99px;background:var(--ink);color:var(--lime);font:700 13px var(--sans);white-space:nowrap;transition:transform var(--t1) var(--ease),background var(--t1)}
+.nav-resume:hover{transform:translateY(-2px);background:#292936}
+.nav div{align-items:center}
+@media(max-width:800px){.nav{gap:10px;flex-wrap:wrap}.nav div{order:3;width:100%;justify-content:flex-start}.nav-resume{font-size:11px;padding:9px 12px}}

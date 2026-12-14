@@ -1,0 +1,10 @@
+/* ===== realistic fictional app UI in the architecture illustration ===== */
+.screen-art{width:7.1em;height:8.2em;margin:auto;background:#fff;border:3px solid #252530;border-radius:1em;padding:.55em;display:block;color:#20202a;box-shadow:0 .5em 1em #0002}
+.screen-status{display:flex;justify-content:space-between;margin-bottom:.45em}.screen-status i{height:.18em;width:1em;border-radius:1em;background:#252530}
+.screen-greeting{font:700 .65em var(--sans);margin-bottom:.4em}
+.screen-balance{background:#e9eaff;border-radius:.45em;padding:.45em;position:relative}
+.screen-balance small{display:block;font: .36em var(--mono);opacity:.6}.screen-balance b{display:block;font:800 .9em var(--sans);margin:.2em 0}
+.screen-balance i{position:absolute;right:.5em;top:.6em;width:.55em;height:.55em;border-radius:50%;background:#7b61ff}
+.screen-actions{display:flex;justify-content:space-between;margin:.5em 0}
+.screen-actions i{font:700 .55em var(--sans);font-style:normal;width:1.45em;height:1.45em;border-radius:.45em;background:#e8f4ed;display:grid;place-items:center}
+.screen-lines{display:grid;gap:.25em}.screen-lines i{height:.28em;border-radius:1em;background:#e7e9ef}.screen-lines i:last-child{width:70%}

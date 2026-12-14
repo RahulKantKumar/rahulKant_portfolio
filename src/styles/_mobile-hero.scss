@@ -1,0 +1,239 @@
+﻿/* Mobile portfolio entry: give the work preview room and anchor the action near the bottom. */
+@media (max-width: 800px) {
+  #folio.folio.live {
+    min-height: 100dvh;
+    padding: clamp(74px, 8svh, 94px) 0 clamp(24px, 5svh, 56px) !important;
+    gap: 0;
+  }
+
+  #folio .mlayers {
+    margin-top: clamp(16px, 3svh, 34px) !important;
+  }
+
+  #folio .mcard {
+    height: clamp(230px, 28svh, 340px) !important;
+    max-width: min(76vw, 330px);
+    border-radius: 22px;
+  }
+
+  #folio .btns {
+    margin-top: auto !important;
+    padding-top: clamp(20px, 4svh, 42px);
+  }
+
+  #folio .sh {
+    margin-top: 10px !important;
+  }
+}
+
+@media (max-width: 800px) and (max-height: 740px) {
+  #folio.folio.live {
+    padding-top: 68px !important;
+    padding-bottom: 18px !important;
+  }
+
+  #folio .mcard {
+    height: clamp(190px, 27svh, 235px) !important;
+  }
+
+  #folio .btns {
+    padding-top: 16px;
+  }
+}
+@media (max-width: 800px) {
+  #folio .mcard {
+    height: clamp(210px, 23svh, 275px) !important;
+    padding: 8px !important;
+    border-radius: 20px;
+  }
+
+  #folio .mcard .pl {
+    padding: 8px !important;
+    border-radius: inherit !important;
+  }
+
+  #folio .mcard .layer-art {
+    height: clamp(140px, 19svh, 210px) !important;
+  }
+
+  #folio .mcard .screen-art {
+    width: clamp(104px, 29vw, 132px) !important;
+    height: clamp(154px, 21svh, 220px) !important;
+  }
+
+  #folio .mcard .storage-art {
+    width: clamp(118px, 34vw, 150px) !important;
+  }
+
+  #folio .mcard .sync-art {
+    width: clamp(140px, 42vw, 180px) !important;
+  }
+
+  #folio .mcard .state-art {
+    width: clamp(124px, 37vw, 160px) !important;
+  }
+
+  /* The phone illustration stays visible without a large blank white tile behind it. */
+  #folio .mcard.c3,
+  #folio .mcard.c3 .pl {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (max-width: 800px) and (max-height: 740px) {
+  #folio .mcard {
+    height: clamp(176px, 25svh, 205px) !important;
+  }
+
+  #folio .mcard .screen-art {
+    width: clamp(92px, 27vw, 112px) !important;
+    height: clamp(138px, 19svh, 168px) !important;
+  }
+}
+@media (max-width: 800px) {
+  #folio .mlayers {
+    margin-right: -5vw !important;
+    margin-left: -5vw !important;
+  }
+
+  #folio .mtrack {
+    gap: 12px;
+    padding: 0 5vw 4px;
+    scroll-padding-inline: 5vw;
+  }
+
+  #folio .mcard {
+    width: min(48vw, 200px) !important;
+    max-width: none !important;
+    height: clamp(160px, 22svh, 220px) !important;
+    padding: 0 !important;
+    overflow: visible;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #folio .mcard .pl {
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #folio .mcard .layer-art {
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 800px) and (max-height: 740px) {
+  #folio .mcard {
+    height: clamp(148px, 22svh, 176px) !important;
+  }
+}
+@media (max-width: 800px) {
+  #folio.folio.live {
+    padding-right: clamp(18px, 5vw, 26px) !important;
+    padding-left: clamp(18px, 5vw, 26px) !important;
+    gap: clamp(12px, 2svh, 18px);
+  }
+
+  #folio .who {
+    gap: 14px;
+  }
+
+  #folio .mlayers {
+    margin-right: calc(-1 * clamp(18px, 5vw, 26px)) !important;
+    margin-left: calc(-1 * clamp(18px, 5vw, 26px)) !important;
+  }
+
+  #folio .mtrack {
+    padding-right: clamp(18px, 5vw, 26px);
+    padding-left: clamp(18px, 5vw, 26px);
+    scroll-padding-inline: clamp(18px, 5vw, 26px);
+  }
+}
+
+@media (max-width: 800px) and (max-height: 740px) {
+  #folio.folio.live {
+    gap: 10px;
+  }
+}
+@media (max-width: 800px) {
+  /* Remove the layer-card carousel from the mobile portfolio and its landing-screen miniature. */
+  .mlayers {
+    display: none !important;
+  }
+}
+@media (max-width: 800px) {
+  #folio.folio .mlayers {
+    display: none !important;
+  }
+}
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.highlights .hl {
+  display: inline-flex;
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .case .row .highlights .hl {
+    margin-top: 0;
+  }
+}
+@media (max-width: 800px) {
+  #folio .av {
+    width: 78px;
+    height: 78px;
+    box-shadow: 0 0 0 3px var(--lime), 0 8px 20px #16161d24;
+  }
+}
+@media (max-width: 800px) {
+  #folio .btns {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  #folio .sh {
+    margin-top: 0 !important;
+  }
+}
+@media (max-width: 800px) {
+  /* Once the portfolio is open, let its content set the intro height so the next section follows naturally. */
+  .intro:has(#folio.folio.live) {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .intro:has(#folio.folio.live) .pin {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  #folio.folio.live {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+}
+@media (max-width: 800px) {
+  .intro:has(#folio.folio.live) .pin {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .intro:has(#folio.folio.live) #wrapM,
+  .intro:has(#folio.folio.live) #cue {
+    display: none !important;
+  }
+}
