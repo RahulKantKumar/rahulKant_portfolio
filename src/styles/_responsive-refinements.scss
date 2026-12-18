@@ -122,7 +122,7 @@ section,.about-contact{scroll-margin-top:70px}
  .case .body{border-top:1px solid #eceef2}
  .case.open .body{padding-top:12px}
  .case .bi{padding:0 0 14px;gap:12px}
- .case .case-visual{display:flex;grid-column:1/-1;grid-row:auto;order:0;width:100%;min-height:170px;aspect-ratio:1.35/1;padding:12px;border-radius:12px;margin:0 0 12px;box-shadow:none}
+ .case .case-visual{display:flex;grid-column:1/-1;grid-row:auto;order:0;width:100%;min-height:170px;aspect-ratio:1.35/1;padding:0;border-radius:12px;margin:0 0 12px;box-shadow:none}
  .case .bi>div:not(.case-visual){grid-column:1;grid-row:auto;order:1}
  .case .sum{font-size:15px;line-height:1.4}
  .case .bi ul{font-size:13px;line-height:1.45;margin:9px 0 8px 17px}

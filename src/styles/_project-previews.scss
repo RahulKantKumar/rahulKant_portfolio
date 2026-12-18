@@ -1,5 +1,6 @@
 /* ===== project preview art direction: device follows the project platform ===== */
-.case-visual{position:relative;min-height:300px;aspect-ratio:1.42/1;border-radius:22px;overflow:hidden;padding:26px;background:var(--tone);display:flex;align-items:center;justify-content:center;isolation:isolate;box-shadow:0 22px 48px #16161d18}
+.case-visual{position:relative;min-height:300px;aspect-ratio:1.42/1;border-radius:22px;overflow:hidden;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;isolation:isolate;box-shadow:0 22px 48px #16161d18}
+.case-visual img{display:block;width:100%;height:100%;object-fit:cover}
 .case-visual:before,.case-visual:after{content:"";position:absolute;border:1px solid #ffffff45;border-radius:50%;width:78%;aspect-ratio:1;z-index:-1}
 .case-visual:after{width:105%;transform:translate(22%,18%)}
 .preview-label,.preview-caption{position:absolute;z-index:5;color:#fff;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
@@ -46,7 +47,7 @@
 .desktop-table i{height:6px;border-radius:4px;background:#dfe2ea}
 .desktop-stand{width:72px;height:13px;background:linear-gradient(#c9cbd2,#9699a4);margin:auto;clip-path:polygon(35% 0,65% 0,80% 100%,20% 100%)}
 .desktop-foot{width:130px;height:7px;border-radius:0 0 10px 10px;background:#aeb1bb;margin:auto}
-@media(max-width:800px){#pv{display:none}.case-visual{min-height:245px;aspect-ratio:1.25/1;padding:20px}.preview-phone{transform:scale(.9)}.preview-code{font-size:8px;padding:12px}.preview-device{width:94%;padding:17px 12px 10px}.preview-stat{padding:9px 6px}.preview-stat b{font-size:15px}.preview-browser{width:100%}.preview-desktop{width:100%}}
+@media(max-width:800px){#pv{display:none}.case-visual{min-height:245px;aspect-ratio:1.25/1;padding:0}.preview-phone{transform:scale(.9)}.preview-code{font-size:8px;padding:12px}.preview-device{width:94%;padding:17px 12px 10px}.preview-stat{padding:9px 6px}.preview-stat b{font-size:15px}.preview-browser{width:100%}.preview-desktop{width:100%}}
 
 #pv{position:fixed;left:0;top:0;width:166px;height:260px;pointer-events:none;z-index:60;opacity:0;transform:translate(-999px,-999px);transition:opacity .18s ease;display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none;overflow:visible}
 #pv.on{opacity:1}
